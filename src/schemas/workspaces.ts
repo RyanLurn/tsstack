@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { NpmPackageNameSchema } from "@/schemas/npm-package-name";
+import { OldNpmPackageNameSchema } from "@/schemas/npm-package-name";
 
 export const WorkspacesSchema = z.array(z.string());
 
@@ -10,9 +10,9 @@ export const BunWorkspacesSchema = z.union([
   WorkspacesSchema,
   z.object({
     catalogs: z
-      .record(z.string(), z.record(NpmPackageNameSchema, z.string()))
+      .record(z.string(), z.record(OldNpmPackageNameSchema, z.string()))
       .optional(),
-    catalog: z.record(NpmPackageNameSchema, z.string()).optional(),
+    catalog: z.record(OldNpmPackageNameSchema, z.string()).optional(),
     packages: WorkspacesSchema,
   }),
 ]);

@@ -2,11 +2,11 @@
 
 import { z } from "zod";
 
-import { PackageJsonNameSchema } from "@/schemas/npm-package-name";
+import { NewNpmPackageNameSchema } from "@/schemas/npm-package-name";
 import { BunWorkspacesSchema } from "@/schemas/workspaces";
 
 export const PackageJsonSchema = z.object({
-  name: PackageJsonNameSchema,
+  name: NewNpmPackageNameSchema,
   type: z.enum(["module", "commonjs"]).optional(),
   private: z.boolean().optional(),
   workspaces: BunWorkspacesSchema.optional(),

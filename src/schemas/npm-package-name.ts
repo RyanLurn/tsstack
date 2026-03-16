@@ -1,14 +1,14 @@
 import { z } from "zod";
 
 import type {
-  PackageJsonName,
-  NpmPackageName,
+  NewNpmPackageName,
+  OldNpmPackageName,
 } from "@/types/npm/npm-package-name";
 
 import { validateNpmPackageName } from "@/utils/validate-npm-package-name";
 
-export const PackageJsonNameSchema = z
-  .custom<PackageJsonName>()
+export const OldNpmPackageNameSchema = z
+  .custom<OldNpmPackageName>()
   .superRefine((value, ctx) => {
     const validationResult = validateNpmPackageName(value);
     const { warnings, errors } = validationResult;
@@ -34,8 +34,8 @@ export const PackageJsonNameSchema = z
     }
   });
 
-export const NpmPackageNameSchema = z
-  .custom<NpmPackageName>()
+export const NewNpmPackageNameSchema = z
+  .custom<NewNpmPackageName>()
   .superRefine((value, ctx) => {
     const validationResult = validateNpmPackageName(value);
     const { errors } = validationResult;
