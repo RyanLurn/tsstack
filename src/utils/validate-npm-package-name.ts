@@ -10,7 +10,7 @@ interface ValidationResult {
   errors?: string[];
 }
 
-export function validate(name: unknown): ValidationResult {
+export function validateNpmPackageName(name: unknown): ValidationResult {
   const warnings: string[] = [];
   const errors: string[] = [];
 

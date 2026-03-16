@@ -2,8 +2,10 @@
 
 import { z } from "zod";
 
+import { NpmPackageNameSchema } from "@/schemas/npm-package-name";
+
 export const PackageJsonSchema = z.object({
-  name: z.string(),
+  name: NpmPackageNameSchema,
   type: z.enum(["module", "commonjs"]).optional(),
   private: z.boolean().optional(),
 });
