@@ -1,0 +1,21 @@
+{
+  "files.eol": "\n",
+  "files.readonlyInclude": {
+    "bun.lock": true
+  },
+  "files.watcherExclude": {
+    "bun.lock": true
+  },
+  "search.exclude": {
+    "bun.lock": true
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "eslint.rules.customizations": [{ "rule": "*", "severity": "warn" }],
+  "editor.quickSuggestions": {
+    "strings": "on"
+  }
+}
