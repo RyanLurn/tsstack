@@ -1,6 +1,9 @@
 import { z } from "zod";
 
-import type { PackageJsonName, NpmPackageName } from "@/types/npm-package-name";
+import type {
+  PackageJsonName,
+  NpmPackageName,
+} from "@/types/npm/npm-package-name";
 
 import { validateNpmPackageName } from "@/utils/validate-npm-package-name";
 
