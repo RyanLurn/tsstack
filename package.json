@@ -22,5 +22,8 @@
     "prettier-plugin-curly": "0.4.1",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.57.0"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
   }
 }
