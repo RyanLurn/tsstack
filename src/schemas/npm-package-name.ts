@@ -1,11 +1,11 @@
 import { z } from "zod";
 
-import type { NpmPackageName } from "@/types/npm-package-name";
+import type { PackageJsonName, NpmPackageName } from "@/types/npm-package-name";
 
 import { validateNpmPackageName } from "@/utils/validate-npm-package-name";
 
-export const NpmPackageNameSchema = z
-  .custom<NpmPackageName>()
+export const PackageJsonNameSchema = z
+  .custom<PackageJsonName>()
   .superRefine((value, ctx) => {
     const validationResult = validateNpmPackageName(value);
     const { warnings, errors } = validationResult;
@@ -19,6 +19,23 @@ export const NpmPackageNameSchema = z
         });
       }
     }
+
+    if (errors && errors.length > 0) {
+      for (const error of errors) {
+        ctx.addIssue({
+          message: error,
+          code: "custom",
+          input: value,
+        });
+      }
+    }
+  });
+
+export const NpmPackageNameSchema = z
+  .custom<NpmPackageName>()
+  .superRefine((value, ctx) => {
+    const validationResult = validateNpmPackageName(value);
+    const { errors } = validationResult;
 
     if (errors && errors.length > 0) {
       for (const error of errors) {
